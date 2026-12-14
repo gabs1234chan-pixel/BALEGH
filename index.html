@@ -18,8 +18,8 @@ function render(){let q=$('search').value.toLowerCase().trim();let rows=games.fi
 async function load(){const {data,error}=await sb.from('games').select('*').order('created_at',{ascending:false});if(!error&&data){games=data;render()}else{$('count').textContent='تعذر تحميل الألعاب';console.error(error)}}
 $('search').addEventListener('input',render);document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{document.querySelector('.filters .active').classList.remove('active');b.classList.add('active');filter=b.dataset.filter;render()});
 $('grid').onclick=e=>{let card=e.target.closest('[data-id]');if(!card)return;let g=games.find(x=>String(x.id)===card.dataset.id);if(g?.video_url)window.open(g.video_url,'_blank','noopener');else alert('فيديو اللعبة غير متاح حالياً.')};
-$('adminlink')?.addEventListener('click',()=>{$('admin').classList.remove('hide')});if(location.hash==='#admin')$('admin').classList.remove('hide');
-function setSession(s){session=s?.user?.email?.toLowerCase()===CFG.email?s:null;$('login').classList.toggle('hide',!!session);$('manage').classList.toggle('hide',!session);$('status').textContent=session?'تم تسجيل الدخول كمدير.':'سجّل الدخول بالبريد الإداري.';if(session)adminLoad()}
+$('adminlink')?.addEventListener('click',()=>{$('admin').classList.remove('hide')});if(location.hash==='#admin'||new URLSearchParams(location.search).get('admin')==='1')$('admin').classList.remove('hide');
+function setSession(s){session=s?.user?.email?.toLowerCase()===CFG.email?s:null;$('login').classList.toggle('hide',!!session);$('manage').classList.toggle('hide',!session);$('status').textContent=session?'تم تسجيل الدخول كمدير.':'سجّل الدخول بالبريد الإداري.';if(session){$('admin').classList.remove('hide');adminLoad()}}
 sb.auth.getSession().then(({data})=>setSession(data.session));sb.auth.onAuthStateChange((event,s)=>{setSession(s)});
 // Show callback errors clearly if Supabase rejects or expires an email link.
 const authParams=new URLSearchParams(location.search);
@@ -32,7 +32,7 @@ $('send').onclick=async()=>{
     email:CFG.email,
     options:{
       shouldCreateUser:false,
-      emailRedirectTo:'https://gabs1234chan-pixel.github.io/BALEGH/#admin'
+      emailRedirectTo:'https://gabs1234chan-pixel.github.io/BALEGH/?admin=1'
     }
   });
   $('send').disabled=false;
