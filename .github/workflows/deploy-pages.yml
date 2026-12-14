@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p site
           touch site/.nojekyll
-          cp index.html style.css config.js games.js app.js admin.js site/
+          cp index.html site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
