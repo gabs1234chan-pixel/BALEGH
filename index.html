@@ -26,4 +26,21 @@ async function adminLoad(){let {data,error}=await sb.from('games').select('*').o
 $('adminlist').onclick=async e=>{if(!session)return;let id=e.target.dataset.edit||e.target.dataset.del;if(!id)return;if(e.target.dataset.del){if(!confirm('حذف اللعبة؟'))return;let {error}=await sb.from('games').delete().eq('id',id);$('msg').textContent=error?.message||'تم الحذف';await adminLoad();await load()}else{let {data}=await sb.from('games').select('*').eq('id',id).single();if(!data)return;$('editid').value=data.id;$('name').value=data.name;$('category').value=data.category;$('platform').value=data.platform||'PS4';$('year').value=data.year||'';$('description').value=data.description||'';$('video').value=data.video_url||'';window.scrollTo({top:$('gameform').getBoundingClientRect().top+scrollY-100,behavior:'smooth'})}};
 $('gameform').onsubmit=async e=>{e.preventDefault();if(!session||session.user.email.toLowerCase()!==CFG.email)return;let id=$('editid').value||'game-'+crypto.randomUUID(),image='';try{let file=$('image').files[0];if(file){if(file.size>5242880)throw Error('الصورة أكبر من 5 ميجابايت');let path=id+'/'+Date.now()+'-'+file.name.replace(/[^\w.-]/g,'_');let up=await sb.storage.from('game-covers').upload(path,file,{upsert:true});if(up.error)throw up.error;image=sb.storage.from('game-covers').getPublicUrl(path).data.publicUrl}else if($('editid').value){let old=await sb.from('games').select('image').eq('id',id).single();image=old.data?.image||''}let video=$('video').value.trim();if(!/^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(video))throw Error('أدخل رابط YouTube صحيح');let record={id,name:$('name').value.trim(),category:$('category').value,platform:$('platform').value||'PS4',year:$('year').value,description:$('description').value,video_url:video,image};let saved=await sb.from('games').upsert(record);if(saved.error)throw saved.error;$('gameform').reset();$('editid').value='';$('msg').textContent='تم حفظ اللعبة.';await adminLoad();await load()}catch(err){$('msg').textContent='خطأ: '+err.message}};
 $('cancel').onclick=()=>$('gameform').reset();load();
+// Keep the public game library and admin list fresh without reloading the page.
+let refreshBusy=false;
+async function refreshSiteData(){
+  if(refreshBusy || document.visibilityState==='hidden')return;
+  refreshBusy=true;
+  try{
+    await load();
+    if(session)await adminLoad();
+  }finally{refreshBusy=false}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshSiteData()});
+window.addEventListener('focus',refreshSiteData);
+setInterval(refreshSiteData,20000);
+// Supabase Realtime updates immediately when enabled; polling is the fallback.
+sb.channel('balegh-games-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'games'},()=>refreshSiteData())
+  .subscribe();
 </script></body></html>
