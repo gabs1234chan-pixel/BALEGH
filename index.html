@@ -472,9 +472,68 @@
   .hero-copy .hero-services{font-size:23px}
 }
 
+
+/* BALEGH services identity in the hero — exact requested wording */
+.hero-copy{
+  direction:rtl;
+  text-align:right;
+  align-items:flex-start;
+  gap:13px;
+}
+.hero-copy .hero-services{
+  color:#fff;
+  font-size:clamp(32px,3.2vw,46px);
+  font-weight:950;
+  line-height:1.35;
+  margin:0;
+  text-shadow:0 3px 18px rgba(0,0,0,.95);
+}
+.hero-copy .hero-service-list{
+  margin:0;
+  color:#ff8298;
+  font-size:clamp(19px,1.8vw,25px);
+  font-weight:850;
+  line-height:1.8;
+  text-shadow:0 2px 14px rgba(0,0,0,.95);
+}
+.hero-copy .hero-phone{
+  display:inline-flex;
+  align-items:center;
+  direction:ltr;
+  color:#fff;
+  font-size:clamp(22px,2vw,28px);
+  font-weight:950;
+  letter-spacing:1.2px;
+  line-height:1.4;
+  padding:7px 16px;
+  border:1px solid rgba(255,130,152,.5);
+  border-radius:10px;
+  background:rgba(12,10,14,.48);
+  box-shadow:0 5px 20px rgba(0,0,0,.25);
+  text-decoration:none;
+  text-shadow:0 2px 10px rgba(0,0,0,.9);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.hero-copy .hero-phone:hover{
+  background:rgba(190,24,62,.35);
+  border-color:#ff8298;
+  transform:translateY(-2px);
+}
+@media(max-width:800px){
+  .hero-copy{align-items:center;text-align:center;gap:10px}
+  .hero-copy .hero-services{font-size:30px}
+  .hero-copy .hero-service-list{font-size:18px}
+  .hero-copy .hero-phone{font-size:22px}
+}
+@media(max-width:520px){
+  .hero-copy .hero-services{font-size:25px}
+  .hero-copy .hero-service-list{font-size:15px}
+  .hero-copy .hero-phone{font-size:19px;padding:6px 13px}
+}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#"><b>B</b><span class="brand-meta"><span class="brand-name">BALEGH</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
-<main><section class="hero" id="home"><div class="hero-copy"><p class="hero-description">اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><h2 class="hero-services">لخدمات البلايستيشن</h2></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
+<main><section class="hero" id="home"><div class="hero-copy"><h2 class="hero-services">لخدمات البلايستيشن</h2><p class="hero-service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</p><a class="hero-phone" href="tel:01064358202" aria-label="اتصل على 01064358202">01064358202</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
 <div class="hero-slide active" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1196590/library_hero.jpg')"><div class="hero-slide-caption">Resident Evil Village</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1332010/library_hero.jpg')"><div class="hero-slide-caption">Stray</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2519060/library_hero.jpg')"><div class="hero-slide-caption">Call of Duty Modern Warfare 3</div></div>
