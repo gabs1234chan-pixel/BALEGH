@@ -809,6 +809,10 @@
   background-image:url("https://cdn.akamai.steamstatic.com/steam/apps/1817190/library_hero.jpg");
 }
 
+.hero-slide iframe.hero-trailer{position:absolute;inset:0;z-index:0;width:100%;height:100%;border:0;pointer-events:none}
+.hero-slide:after{z-index:1}
+.hero-slide .hero-slide-caption{z-index:2}
+@media(prefers-reduced-motion:reduce){.hero-slide iframe.hero-trailer{display:none}}
 </style></head><body>
 <header class="top"><a class="brand" href="#" aria-label="BALEGH"><b>B</b><span class="brand-meta"><span class="brand-name">ALEGH</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
 <main><section class="hero" id="home"><div class="hero-copy"><h2 class="hero-services">لخدمات البلايستيشن</h2><p class="hero-service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</p><a class="hero-phone" href="tel:01064358202" aria-label="اتصل على 01064358202">01064358202</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
@@ -848,7 +852,7 @@
 <section class="admin hide" id="admin"><div class="adminbox"><div class="eyebrow">BALEGH CONTROL</div><h2>لوحة <em>الإدارة</em></h2><p id="status" class="muted">الدخول خاص ببريد الإدارة فقط، من غير كلمة مرور.</p><div id="login"><p class="muted">سيتم إرسال رابط دخول آمن إلى: <b dir="ltr">hulkman210@gmail.com</b></p><button class="btn" id="send" type="button">إرسال رابط الدخول إلى بريدي</button></div><div id="manage" class="hide"><button class="btn" id="logout">تسجيل الخروج</button><h3>إضافة / تعديل لعبة</h3><form id="gameform"><input id="editid" type="hidden"><div class="formgrid"><label>اسم اللعبة<input id="name" required maxlength="100"></label><label class="wide">رابط فيديو YouTube<input id="video" type="url" required placeholder="https://www.youtube.com/watch?v=..."></label><label class="wide">صورة الغلاف<input id="image" type="file" accept="image/*"></label></div><p><button class="btn" type="submit">حفظ اللعبة</button> <button type="button" id="cancel" class="btn">إلغاء</button></p></form><h3>الألعاب الحالية</h3><div id="adminlist"></div></div><p class="message" id="msg"></p></div></section>
 <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="مشاهدة فيديو اللعبة"><div class="video-panel"><div class="video-head"><h3 id="videoTitle">فيديو اللعبة</h3><button class="video-close" id="videoClose" type="button">إغلاق ✕</button></div><div class="video-frame" id="videoFrame"></div><div class="video-cover" id="videoCover"></div></div></div><footer><b>BALEGH · PLAYSTATION HUB</b><span>© 2026 BALEGH</span><a href="#home">العودة للأعلى ↑</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-// Homepage-only carousel: advances every five seconds and pauses while hovered or hidden.
+// Homepage-only carousel: one full-screen trailer at a time; images remain as automatic fallbacks.
 (function initHeroSlider(){
   const root=document.getElementById('heroSlider');
   if(!root)return;
@@ -858,18 +862,44 @@
   const dots=[...dotsHost.querySelectorAll('.hero-slider-dot')];
   const prev=root.querySelector('.prev'),next=root.querySelector('.next');
   let current=0,timer=null;
+  function mountActiveTrailer(){
+    slides.forEach((slide,i)=>{
+      const old=slide.querySelector('iframe.hero-trailer');
+      if(i!==current){if(old)old.remove();return;}
+      const id=slide.dataset.trailerId;
+      if(!id||old)return;
+      const frame=document.createElement('iframe');
+      frame.className='hero-trailer';
+      frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&controls=0&modestbranding=1&playsinline=1&rel=0&loop=1&playlist='+encodeURIComponent(id);
+      frame.title='العرض الدعائي '+(slide.querySelector('.hero-slide-caption')?.textContent||'للعبة');
+      frame.allow='autoplay; encrypted-media; picture-in-picture';
+      frame.setAttribute('tabindex','-1');
+      frame.setAttribute('aria-hidden','true');
+      slide.appendChild(frame);
+    });
+  }
   function show(index){
     current=(index+slides.length)%slides.length;
     slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));
     dots.forEach((dot,i)=>dot.classList.toggle('active',i===current));
+    mountActiveTrailer();
   }
   function stop(){if(timer){clearInterval(timer);timer=null;}}
   function start(){
     stop();
-    if(document.visibilityState==='visible'){
-      timer=setInterval(()=>show(current+1),5000);
-    }
+    if(document.visibilityState==='visible')timer=setInterval(()=>show(current+1),5000);
   }
+  window.updateHeroVideos=function(){
+    const normalize=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const byName=new Map(games.map(game=>[normalize(game.name),game]));
+    slides.forEach(slide=>{
+      const title=slide.querySelector('.hero-slide-caption')?.textContent||'';
+      const game=byName.get(normalize(title));
+      const id=game?youtubeId(game.video_url||''):null;
+      if(id)slide.dataset.trailerId=id;else delete slide.dataset.trailerId;
+    });
+    show(current);
+  };
   prev.addEventListener('click',()=>{show(current-1);start();});
   next.addEventListener('click',()=>{show(current+1);start();});
   dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
@@ -882,7 +912,7 @@ const noCacheFetch=(input,init={})=>{const headers=new Headers(init.headers||{})
 const sb=window.supabase.createClient(CFG.url,CFG.key,{global:{fetch:noCacheFetch},auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});let games=[];let filter='all',session=null;
 const $=id=>document.getElementById(id),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){let q=$('search').value.toLowerCase().trim();let rows=games.filter(g=>String(g.name||'').toLowerCase().includes(q));$('grid').innerHTML=rows.map(g=>'<article class="card" data-id="'+safe(g.id)+'"><div class="cover">'+(g.image?'<img src="'+safe(g.image)+'" alt="غلاف '+safe(g.name)+'" loading="lazy">':'🎮')+'</div><div class="info"><h3>'+safe(g.name)+'</h3></div></article>').join('');$('count').textContent=rows.length+' لعبة';$('empty').classList.toggle('hide',rows.length>0)}
-async function load(){const {data,error}=await sb.from('games').select('*').order('created_at',{ascending:false});if(!error&&data){games=data;render()}else{$('count').textContent='تعذر تحميل الألعاب';console.error(error)}}
+async function load(){const {data,error}=await sb.from('games').select('*').order('created_at',{ascending:false});if(!error&&data){games=data;render();window.updateHeroVideos?.()}else{$('count').textContent='تعذر تحميل الألعاب';console.error(error)}}
 $('search').addEventListener('input',render);
 function youtubeId(value){try{const u=new URL(value);let id='';if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be'))id=u.pathname.split('/').filter(Boolean)[0]||'';else if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')id=u.searchParams.get('v')||'';else if(/^\/(embed|shorts|live)\//.test(u.pathname))id=u.pathname.split('/')[2]||'';}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null}catch{return null}}
 function openGame(g){$('videoTitle').textContent=g.name||'فيديو اللعبة';$('videoFrame').innerHTML='';$('videoCover').innerHTML=g.image?'<img src="'+safe(g.image)+'" alt="غلاف '+safe(g.name)+'"><div><b>'+safe(g.name)+'</b><p class="muted">شاهد فيديو اللعبة داخل BALEGH.</p></div>':'<div><b>'+safe(g.name)+'</b></div>';const id=youtubeId(g.video_url||'');if(id){const iframe=document.createElement('iframe');iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';iframe.title='فيديو '+g.name;iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';iframe.allowFullscreen=true;$('videoFrame').appendChild(iframe)}else{$('videoFrame').innerHTML='<div class="video-error">فيديو اللعبة غير متاح أو رابط YouTube غير صحيح.</div>'}$('videoModal').classList.add('open');document.body.style.overflow='hidden'}
