@@ -247,6 +247,50 @@
   box-shadow:0 5px 22px rgba(195,22,53,.13);
 }
 
+
+/* Fully transparent floating header and services text over the hero artwork */
+.top{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  width:100%;
+  background:transparent;
+  border-bottom:0;
+  box-shadow:none;
+  z-index:20;
+}
+.service-banner{
+  position:absolute;
+  top:88px;
+  left:0;
+  right:0;
+  width:100%;
+  min-height:0;
+  margin:0;
+  padding:8px 5%;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  z-index:19;
+  pointer-events:none;
+}
+.hero{
+  position:relative;
+  padding-top:185px;
+}
+@media(max-width:800px){
+  .top{position:absolute}
+  .service-banner{top:78px;padding:7px 3%}
+  .hero{padding-top:165px}
+}
+@media(max-width:520px){
+  .service-banner{top:78px;padding:5px 3%}
+  .hero{padding-top:150px}
+}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#"><b>B</b><span class="brand-meta"><span class="brand-name">BALEGH</span><span class="brand-phone">01064358202</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
 <div class="service-banner" role="note" aria-label="خدمات BALEGH"><strong>BALEGH</strong><span>لخدمات البلايستيشن</span><span class="service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</span></div><main><section class="hero" id="home"><div><div class="eyebrow">عالم البلايستيشن في مكان واحد</div><h1>اللعب يبدأ<br>من <em>هنا.</em></h1><p>اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><a class="btn" href="#games">استكشف الألعاب ←</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
