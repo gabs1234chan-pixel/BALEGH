@@ -543,6 +543,100 @@
   text-align:center;
 }
 
+
+/* BALEGH refinement: connected wordmark and full-width hero artwork */
+.brand{gap:0;letter-spacing:1.4px}
+.brand b{margin-left:0;flex:0 0 40px}
+.brand-meta{margin-left:-1px}
+.brand-name{letter-spacing:1.4px}
+
+.hero{
+  position:relative;
+  display:block;
+  min-height:660px;
+  height:660px;
+  padding:0;
+  overflow:hidden;
+  isolation:isolate;
+}
+.hero-slider{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:#09090c;
+}
+.hero-slide{background-position:center center}
+.hero-copy{
+  position:absolute;
+  z-index:2;
+  top:105px;
+  right:7%;
+  width:min(48%,680px);
+  padding:20px 24px;
+  align-items:center;
+  text-align:center;
+  gap:13px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px;
+  background:rgba(7,7,10,.20);
+  backdrop-filter:blur(2px);
+}
+.hero-copy .hero-services,
+.hero-copy .hero-service-list,
+.hero-copy .hero-phone{text-align:center}
+.hero-slider .hero-slide-caption{left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.hero-slider-dots{bottom:16px}
+
+/* Pull the games heading gently over the lower edge of the hero image */
+.content{
+  position:relative;
+  z-index:3;
+  padding:0 9% 75px;
+  margin-top:-112px;
+}
+.content .head{
+  position:relative;
+  z-index:4;
+  min-height:78px;
+  margin:0 0 26px;
+  padding:12px 0 8px;
+  background:transparent;
+  text-shadow:0 2px 14px rgba(0,0,0,.95);
+}
+.content .head .eyebrow,
+.content .head h2,
+.content .head .muted{ text-shadow:0 2px 14px rgba(0,0,0,.98) }
+
+@media(max-width:900px){
+  .hero{height:610px;min-height:610px}
+  .hero-copy{top:82px;right:5%;width:54%}
+  .content{margin-top:-100px;padding-left:6%;padding-right:6%}
+}
+@media(max-width:650px){
+  .top{gap:10px}
+  .brand{font-size:19px}
+  .brand b{width:34px;height:34px;flex-basis:34px}
+  .hero{height:560px;min-height:560px}
+  .hero-copy{
+    top:54px;right:4%;width:92%;
+    padding:15px 12px;gap:10px;
+    background:rgba(7,7,10,.30);
+  }
+  .hero-copy .hero-services{font-size:27px}
+  .hero-copy .hero-service-list{font-size:17px}
+  .hero-copy .hero-phone{font-size:21px}
+  .content{margin-top:-88px;padding-left:5%;padding-right:5%;padding-bottom:55px}
+  .content .head{min-height:68px;margin-bottom:20px}
+  .content .head h2{font-size:30px}
+  .hero-slider .hero-slide-caption{font-size:16px;max-width:90%;white-space:normal}
+}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#" aria-label="BALEGH"><b>B</b><span class="brand-meta"><span class="brand-name">ALEGH</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
 <main><section class="hero" id="home"><div class="hero-copy"><h2 class="hero-services">لخدمات البلايستيشن</h2><p class="hero-service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</p><a class="hero-phone" href="tel:01064358202" aria-label="اتصل على 01064358202">01064358202</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
@@ -598,12 +692,17 @@
     dots.forEach((dot,i)=>dot.classList.toggle('active',i===current));
   }
   function stop(){if(timer){clearInterval(timer);timer=null;}}
-  function start(){stop();if(document.visibilityState==='visible'&&!root.matches(':hover'))timer=setInterval(()=>show(current+1),5000);}
+  function start(){
+    stop();
+    if(document.visibilityState==='visible'){
+      timer=setInterval(()=>show(current+1),5000);
+    }
+  }
   prev.addEventListener('click',()=>{show(current-1);start();});
   next.addEventListener('click',()=>{show(current+1);start();});
   dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
-  root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);
   document.addEventListener('visibilitychange',start);
+  window.addEventListener('pageshow',start);
   show(0);start();
 })();
 const CFG={url:'https://xkmxhhmdnanyktotufkv.supabase.co',key:'sb_publishable_q4Bx_7PaOzNrxIic972xdQ_bNhYQd7i',email:'hulkman210@gmail.com'};
