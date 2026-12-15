@@ -59,6 +59,70 @@
 @media(max-width:800px){.cover{height:auto;aspect-ratio:3/4;padding:8px}.info{min-height:58px;padding:10px 7px}}
 @media(max-width:520px){.cover{height:auto;aspect-ratio:3/4;padding:7px}.info{min-height:56px;padding:9px 6px}.info h3{font-size:13px}}
 
+
+/* Games library: fixed four-column desktop grid and uniform full-bleed cards */
+#games .grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+}
+#games .card{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-width:0;
+}
+#games .cover{
+  flex:0 0 340px;
+  width:100%;
+  height:340px;
+  aspect-ratio:auto;
+  padding:0;
+  margin:0;
+  overflow:hidden;
+  background:#111016;
+}
+#games .cover img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center;
+}
+#games .info{
+  flex:1 0 76px;
+  min-height:76px;
+  height:76px;
+  padding:12px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(180deg,#19171f,#141218);
+}
+#games .info h3{
+  width:100%;
+  margin:0;
+  text-align:center;
+  text-align-last:center;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+@media(max-width:800px){
+  #games .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  #games .cover{flex-basis:280px;height:280px}
+  #games .info{flex-basis:70px;height:70px;min-height:70px}
+}
+@media(max-width:520px){
+  #games .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #games .cover{flex-basis:205px;height:205px}
+  #games .info{flex-basis:64px;height:64px;min-height:64px;padding:8px 6px}
+  #games .info h3{font-size:13px}
+}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#"><b>B</b><span class="brand-meta"><span class="brand-name">BALEGH</span><span class="brand-phone">01064358202</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
 <div class="service-banner" role="note" aria-label="خدمات BALEGH"><strong>BALEGH</strong><span>لخدمات البلايستيشن</span><span class="service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</span></div><main><section class="hero" id="home"><div><div class="eyebrow">عالم البلايستيشن في مكان واحد</div><h1>اللعب يبدأ<br>من <em>هنا.</em></h1><p>اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><a class="btn" href="#games">استكشف الألعاب ←</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
