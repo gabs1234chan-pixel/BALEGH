@@ -291,9 +291,69 @@
   .hero{padding-top:150px}
 }
 
+
+/* Premium compact BALEGH services signature at the lower-left of the hero */
+.service-banner{
+  position:absolute;
+  left:5%;
+  right:auto;
+  top:auto;
+  bottom:22px;
+  width:auto;
+  max-width:min(48%,560px);
+  min-height:0;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-end;
+  gap:3px;
+  direction:rtl;
+  text-align:right;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  z-index:6;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 12px rgba(0,0,0,.85));
+}
+.service-banner strong{
+  font-size:clamp(20px,2.1vw,30px);
+  font-weight:950;
+  line-height:1.15;
+  letter-spacing:2px;
+  color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.9);
+}
+.service-banner span{
+  font-size:clamp(13px,1.15vw,17px);
+  font-weight:850;
+  line-height:1.45;
+  color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.95);
+}
+.service-banner .service-list{
+  color:#ff9aaa;
+  font-size:clamp(12px,1vw,15px);
+  font-weight:800;
+}
+.hero{position:relative}
+@media(max-width:800px){
+  .service-banner{left:5%;bottom:18px;max-width:60%}
+}
+@media(max-width:520px){
+  .service-banner{left:5%;bottom:14px;max-width:68%;gap:2px}
+  .service-banner strong{font-size:19px}
+  .service-banner span{font-size:12px}
+  .service-banner .service-list{font-size:10px}
+}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#"><b>B</b><span class="brand-meta"><span class="brand-name">BALEGH</span><span class="brand-phone">01064358202</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
-<div class="service-banner" role="note" aria-label="خدمات BALEGH"><strong>BALEGH</strong><span>لخدمات البلايستيشن</span><span class="service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</span></div><main><section class="hero" id="home"><div><div class="eyebrow">عالم البلايستيشن في مكان واحد</div><h1>اللعب يبدأ<br>من <em>هنا.</em></h1><p>اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><a class="btn" href="#games">استكشف الألعاب ←</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
+<main><section class="hero" id="home"><div class="service-banner" role="note" aria-label="خدمات BALEGH"><strong>BALEGH</strong><span>لخدمات البلايستيشن</span><span class="service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</span></div><div><div class="eyebrow">عالم البلايستيشن في مكان واحد</div><h1>اللعب يبدأ<br>من <em>هنا.</em></h1><p>اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><a class="btn" href="#games">استكشف الألعاب ←</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
 <div class="hero-slide active" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1196590/library_hero.jpg')"><div class="hero-slide-caption">Resident Evil Village</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1332010/library_hero.jpg')"><div class="hero-slide-caption">Stray</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2519060/library_hero.jpg')"><div class="hero-slide-caption">Call of Duty Modern Warfare 3</div></div>
