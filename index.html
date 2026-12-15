@@ -785,15 +785,31 @@
   .hero{height:780px !important;min-height:780px !important}
 }
 
+
+/* Mirror only the artwork of A Way Out and Spider-Man; keep captions and controls readable. */
+.hero-slide.mirror:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-image:inherit;
+  background-size:inherit;
+  background-position:inherit;
+  background-repeat:inherit;
+  transform:scaleX(-1);
+}
+.hero-slide.mirror:after{z-index:1}
+.hero-slide.mirror .hero-slide-caption{z-index:2}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#" aria-label="BALEGH"><b>B</b><span class="brand-meta"><span class="brand-name">ALEGH</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
 <main><section class="hero" id="home"><div class="hero-copy"><h2 class="hero-services">لخدمات البلايستيشن</h2><p class="hero-service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</p><a class="hero-phone" href="tel:01064358202" aria-label="اتصل على 01064358202">01064358202</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
 <div class="hero-slide active" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1196590/library_hero.jpg')"><div class="hero-slide-caption">Resident Evil Village</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1332010/library_hero.jpg')"><div class="hero-slide-caption">Stray</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2519060/library_hero.jpg')"><div class="hero-slide-caption">Call of Duty Modern Warfare 3</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/752590/library_hero.jpg')"><div class="hero-slide-caption">A Plague Tale Innocence</div></div>
+<div class="hero-slide" style="background-image:url('https://images.hdqwalls.com/download/a-plague-tale-innocence-game-2019-99-1920x1080.jpg')"><div class="hero-slide-caption">A Plague Tale Innocence</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/312660/library_hero.jpg')"><div class="hero-slide-caption">Sniper Elite 4</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/376870/page_bg_generated_v6b.jpg')"><div class="hero-slide-caption">Minecraft Story Mode</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/376870/header.jpg')"><div class="hero-slide-caption">Minecraft Story Mode</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/534380/library_hero.jpg')"><div class="hero-slide-caption">Dying Light 2</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/582160/library_hero.jpg')"><div class="hero-slide-caption">Assassin's Creed Origins</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/476600/library_hero.jpg')"><div class="hero-slide-caption">Call of Duty WWII</div></div>
@@ -805,8 +821,8 @@
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2878960/library_hero.jpg')"><div class="hero-slide-caption">WWE 2K25</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/976310/library_hero.jpg')"><div class="hero-slide-caption">Mortal Kombat11</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1426210/library_hero.jpg')"><div class="hero-slide-caption">It Takes Two</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1222700/library_hero.jpg')"><div class="hero-slide-caption">A Way Out</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1817190/library_hero.jpg')"><div class="hero-slide-caption">Marvel’s Spider-Man Miles Morales</div></div>
+<div class="hero-slide mirror" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1222700/library_hero.jpg')"><div class="hero-slide-caption">A Way Out</div></div>
+<div class="hero-slide mirror" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1817190/library_hero.jpg')"><div class="hero-slide-caption">Marvel’s Spider-Man Miles Morales</div></div>
 <div class="hero-slide" style="background-image:url('https://www.konami.com/products_master/eu_publish/pes2021/eu/it/images/pes2021_4ambassadors_1920-1080_02.jpg')"><div class="hero-slide-caption">EFootball PES 2021</div></div>
 <div class="hero-slide" style="background-image:url('https://assets.nintendo.com/image/upload/c_fill%2Cw_1920/q_auto%3Abest/f_auto/dpr_2.0/ncom/en_US/games/switch/c/crash-team-racing-nitro-fueled-switch/hero')"><div class="hero-slide-caption">Crash Team Racing Nitro Fueled</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1659420/library_hero.jpg')"><div class="hero-slide-caption">Uncharted The Lost Legacy</div></div>
