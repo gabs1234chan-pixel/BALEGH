@@ -49,38 +49,48 @@
  .hero h1{font-size:clamp(42px,12vw,55px)}
 }
 
+
+/* Targeted image and game-card refinements only */
+.hero-slide{background-size:cover;background-position:center center;background-repeat:no-repeat}
+.cover{height:auto;aspect-ratio:3/4;padding:10px;display:flex;align-items:center;justify-content:center}
+.cover img{width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto}
+.info{display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:12px 10px}
+.info h3{width:100%;margin:0;text-align:center;text-align-last:center;line-height:1.5}
+@media(max-width:800px){.cover{height:auto;aspect-ratio:3/4;padding:8px}.info{min-height:58px;padding:10px 7px}}
+@media(max-width:520px){.cover{height:auto;aspect-ratio:3/4;padding:7px}.info{min-height:56px;padding:9px 6px}.info h3{font-size:13px}}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#"><b>B</b><span class="brand-meta"><span class="brand-name">BALEGH</span><span class="brand-phone">01064358202</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
 <div class="service-banner" role="note" aria-label="خدمات BALEGH"><strong>BALEGH</strong><span>لخدمات البلايستيشن</span><span class="service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</span></div><main><section class="hero" id="home"><div><div class="eyebrow">عالم البلايستيشن في مكان واحد</div><h1>اللعب يبدأ<br>من <em>هنا.</em></h1><p>اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><a class="btn" href="#games">استكشف الألعاب ←</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
-<div class="hero-slide active" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1196590/header.jpg')"><div class="hero-slide-caption">Resident Evil Village</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1332010/header.jpg')"><div class="hero-slide-caption">Stray</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2519060/header.jpg')"><div class="hero-slide-caption">Call of Duty Modern Warfare 3</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/752590/header.jpg')"><div class="hero-slide-caption">A Plague Tale Innocence</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/312660/header.jpg')"><div class="hero-slide-caption">Sniper Elite 4</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/376870/header.jpg')"><div class="hero-slide-caption">Minecraft Story Mode</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/534380/header.jpg')"><div class="hero-slide-caption">Dying Light 2</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/582160/header.jpg')"><div class="hero-slide-caption">Assassin's Creed Origins</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/476600/header.jpg')"><div class="hero-slide-caption">Call of Duty WWII</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2215430/header.jpg')"><div class="hero-slide-caption">Ghost of Tsushima</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2369390/header.jpg')"><div class="hero-slide-caption">Far Cry 6</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/770240/header.jpg')"><div class="hero-slide-caption">Pro Evolution Soccer 2019</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1659420/header.jpg')"><div class="hero-slide-caption">Uncharted 4 A Thiefs End</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg')"><div class="hero-slide-caption">Red Dead Redemption II</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2878960/header.jpg')"><div class="hero-slide-caption">WWE 2K25</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/976310/header.jpg')"><div class="hero-slide-caption">Mortal Kombat11</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1426210/header.jpg')"><div class="hero-slide-caption">It Takes Two</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1222700/header.jpg')"><div class="hero-slide-caption">A Way Out</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1817190/header.jpg')"><div class="hero-slide-caption">Marvel’s Spider-Man Miles Morales</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1259970/header.jpg')"><div class="hero-slide-caption">EFootball PES 2021</div></div>
+<div class="hero-slide active" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1196590/library_hero.jpg')"><div class="hero-slide-caption">Resident Evil Village</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1332010/library_hero.jpg')"><div class="hero-slide-caption">Stray</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2519060/library_hero.jpg')"><div class="hero-slide-caption">Call of Duty Modern Warfare 3</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/752590/library_hero.jpg')"><div class="hero-slide-caption">A Plague Tale Innocence</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/312660/library_hero.jpg')"><div class="hero-slide-caption">Sniper Elite 4</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/376870/library_hero.jpg')"><div class="hero-slide-caption">Minecraft Story Mode</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/534380/library_hero.jpg')"><div class="hero-slide-caption">Dying Light 2</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/582160/library_hero.jpg')"><div class="hero-slide-caption">Assassin's Creed Origins</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/476600/library_hero.jpg')"><div class="hero-slide-caption">Call of Duty WWII</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2215430/library_hero.jpg')"><div class="hero-slide-caption">Ghost of Tsushima</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2369390/library_hero.jpg')"><div class="hero-slide-caption">Far Cry 6</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/770240/library_hero.jpg')"><div class="hero-slide-caption">Pro Evolution Soccer 2019</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1659420/library_hero.jpg')"><div class="hero-slide-caption">Uncharted 4 A Thiefs End</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_hero.jpg')"><div class="hero-slide-caption">Red Dead Redemption II</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2878960/library_hero.jpg')"><div class="hero-slide-caption">WWE 2K25</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/976310/library_hero.jpg')"><div class="hero-slide-caption">Mortal Kombat11</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1426210/library_hero.jpg')"><div class="hero-slide-caption">It Takes Two</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1222700/library_hero.jpg')"><div class="hero-slide-caption">A Way Out</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1817190/library_hero.jpg')"><div class="hero-slide-caption">Marvel’s Spider-Man Miles Morales</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1259970/library_hero.jpg')"><div class="hero-slide-caption">EFootball PES 2021</div></div>
 <div class="hero-slide" style="background-image:url('https://www.powerupgaming.ca/cdn/shop/files/image_7a8a383d-f851-4501-bb3a-82ce39b30548_1024x.jpg?v=1702966703')"><div class="hero-slide-caption">Crash Team Racing Nitro Fueled</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1659420/header.jpg')"><div class="hero-slide-caption">Uncharted The Lost Legacy</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/389730/header.jpg')"><div class="hero-slide-caption">Tekken 7</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg')"><div class="hero-slide-caption">Grand Theft Auto V</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1259420/header.jpg')"><div class="hero-slide-caption">Days Gone</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/990080/header.jpg')"><div class="hero-slide-caption">Hogwarts Legacy</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/311210/header.jpg')"><div class="hero-slide-caption">Call of Duty Black Ops III</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1151640/header.jpg')"><div class="hero-slide-caption">Horizon Zero Dawn</div></div>
-<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/4080220/header.jpg')"><div class="hero-slide-caption">EA SPORTS FC 27</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1659420/library_hero.jpg')"><div class="hero-slide-caption">Uncharted The Lost Legacy</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/389730/library_hero.jpg')"><div class="hero-slide-caption">Tekken 7</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/271590/library_hero.jpg')"><div class="hero-slide-caption">Grand Theft Auto V</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1259420/library_hero.jpg')"><div class="hero-slide-caption">Days Gone</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/990080/library_hero.jpg')"><div class="hero-slide-caption">Hogwarts Legacy</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/311210/library_hero.jpg')"><div class="hero-slide-caption">Call of Duty Black Ops III</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1151640/library_hero.jpg')"><div class="hero-slide-caption">Horizon Zero Dawn</div></div>
+<div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/4080220/library_hero.jpg')"><div class="hero-slide-caption">EA SPORTS FC 27</div></div>
 <button class="hero-slider-arrow prev" type="button" aria-label="الصورة السابقة">›</button><button class="hero-slider-arrow next" type="button" aria-label="الصورة التالية">‹</button>
 <div class="hero-slider-dots" aria-label="اختيار صورة اللعبة"></div></div></section>
 <section class="content" id="games"><div class="head"><div><div class="eyebrow">اختار مغامرتك</div><h2>مكتبة <em>الألعاب</em></h2><p class="muted" id="count">جاري تحميل الألعاب...</p></div></div><div class="tools"><input id="search" placeholder="ابحث باسم اللعبة..."></div><div class="grid" id="grid"></div><p class="empty hide" id="empty">مفيش ألعاب مطابقة.</p></section>
