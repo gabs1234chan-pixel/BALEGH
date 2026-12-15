@@ -15,9 +15,43 @@
 .hero-slider-dots{position:absolute;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
 .hero-slider-dot{width:8px;height:8px;border:0;border-radius:50%;padding:0;background:#ffffff80;cursor:pointer}
 .hero-slider-dot.active{background:#ff304f;box-shadow:0 0 9px #ff304f}section.content{padding:75px 9%}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.head h2{font-size:38px;margin:5px 0}.tools{display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap}input,select,textarea{background:#0d0c11;border:1px solid #403541;color:white;padding:12px;font:inherit;min-width:0}#search{width:min(360px,100%)}.filters button{background:#17151b;border:1px solid var(--line);color:#ddd;padding:10px 16px;cursor:pointer}.filters button.active{border-color:var(--red);background:#38101b}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}.card{background:linear-gradient(160deg,#19171f,#100f14);border:1px solid #302a35;border-radius:14px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden;min-width:0}.card:hover{transform:translateY(-6px);border-color:#b51c39;box-shadow:0 16px 35px #0008}.cover{height:285px;display:flex;align-items:center;justify-content:center;padding:12px;background:radial-gradient(circle,#29202a,#111016 72%);font-size:60px;overflow:hidden}.cover img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:transform .3s}.card:hover .cover img{transform:scale(1.025)}.info{padding:14px 16px}.info h3{margin:0;font-size:16px;line-height:1.6}.info small{color:#ff8293}.empty{color:var(--muted);padding:30px}footer{padding:30px 8%;border-top:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap}.admin{padding:65px 9%;background:#111016;border-top:1px solid #542033}.adminbox{max-width:900px;margin:auto}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{display:flex;flex-direction:column;gap:6px;font-size:13px}.wide{grid-column:1/-1}.row{display:flex;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--line)}.row button{background:#2a222a;color:white;border:1px solid #59414c;padding:7px 12px;cursor:pointer} .message{color:#ff8da0;min-height:28px}.hide{display:none!important}.video-modal{position:fixed;inset:0;z-index:30;background:#050407ed;display:none;align-items:center;justify-content:center;padding:22px}.video-modal.open{display:flex}.video-panel{width:min(100%,980px);background:#15131a;border:1px solid #4a303b;border-radius:16px;overflow:hidden;box-shadow:0 25px 80px #000b}.video-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}.video-head h3{margin:0}.video-close{border:1px solid #63404b;background:#2a1820;color:#fff;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}.video-frame{aspect-ratio:16/9;background:#000}.video-frame iframe{width:100%;height:100%;border:0}.video-cover{display:flex;gap:18px;align-items:center;padding:18px}.video-cover img{width:110px;height:150px;object-fit:contain;background:#0b0a0e}.video-error{padding:25px;color:#ffc0c9;text-align:center}@media(max-width:800px){.grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.cover{height:230px}}@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover{height:205px;padding:8px}.info{padding:10px}.info h3{font-size:14px}.video-cover{align-items:flex-start}.video-cover img{width:80px;height:115px}}@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding:55px 7%}.hero-slider{height:280px}.service-banner strong{font-size:15px}.service-banner span{font-size:12px}.grid{grid-template-columns:repeat(2,1fr)}section.content{padding:55px 6%}.top{padding:0 5%}nav{gap:12px;font-size:12px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}@media(max-width:520px){.top{height:78px}.brand{font-size:19px}.brand b{width:36px;height:36px}.brand-phone{font-size:11px}.service-banner{min-height:54px;padding:7px 3%}.service-banner strong{font-size:13px}.service-banner span{font-size:11px}.hero-slider{height:220px}.hero-slide-caption{font-size:17px;padding:16px}.hero-slider-arrow{width:34px;height:34px}nav{display:none}.grid{gap:9px}.cover{height:140px}.head h2{font-size:29px}.hero h1{font-size:55px}.cta{font-size:11px}}
+
+/* Focused visual adjustments requested: keep the existing header, controls and page content. */
+.brand-phone{font-size:18px;line-height:1.35;color:#ffb0bd;font-weight:900;letter-spacing:.7px}
+.service-banner{min-height:104px;padding:10px 5%;gap:0}
+.service-banner strong{font-size:24px;line-height:1.25;letter-spacing:1px}
+.service-banner span{font-size:20px;line-height:1.35;color:#fff;font-weight:900}
+.service-banner .service-list{font-size:18px;color:#ff8294}
+.hero{position:relative;display:block;width:100%;min-height:570px;height:min(68vw,680px);max-height:680px;padding:70px 9%;overflow:hidden;isolation:isolate;background:#09090c}
+.hero>div:first-child{position:relative;z-index:2;width:min(520px,48%);margin-right:0;padding:20px 0;text-align:right}
+.hero-slider{position:absolute;inset:0;z-index:0;width:100%;height:100%;border:0;border-radius:0;box-shadow:none;background:#100b10}
+.hero-slide{background-size:cover;background-position:center}
+.hero-slide:after{background:linear-gradient(270deg,#080609e8 0%,#080609a8 34%,#08060930 66%,transparent 100%),linear-gradient(0deg,#08060965 0%,transparent 40%)}
+.hero-slide-caption{display:none}
+@media(max-width:800px){
+ .brand-phone{font-size:16px}
+ .service-banner{min-height:92px;padding:9px 3%}
+ .service-banner strong{font-size:21px}
+ .service-banner span{font-size:18px}
+ .service-banner .service-list{font-size:16px}
+ .hero{height:560px;min-height:560px;max-height:none;padding:55px 7%;display:block}
+ .hero>div:first-child{width:min(520px,72%);margin-right:0;padding:12px 0;text-align:right}
+ .hero-slide:after{background:linear-gradient(270deg,#080609ed 0%,#080609b8 45%,#08060940 78%,transparent 100%),linear-gradient(0deg,#08060970 0%,transparent 45%)}
+}
+@media(max-width:520px){
+ .brand-phone{font-size:14px}
+ .service-banner{min-height:84px;padding:8px 2%}
+ .service-banner strong{font-size:19px}
+ .service-banner span{font-size:16px}
+ .service-banner .service-list{font-size:14px}
+ .hero{height:500px;min-height:500px;padding:48px 6%}
+ .hero>div:first-child{width:88%;padding:8px 0}
+ .hero h1{font-size:clamp(42px,12vw,55px)}
+}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#"><b>B</b><span class="brand-meta"><span class="brand-name">BALEGH</span><span class="brand-phone">01064358202</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
-<div class="service-banner" role="note" aria-label="خدمات BALEGH"><strong>BALEGH لخدمات البلايستيشن</strong><span>صيانة + تهكير + تحميل العاب + بيع وشراء</span></div><main><section class="hero" id="home"><div><div class="eyebrow">عالم البلايستيشن في مكان واحد</div><h1>اللعب يبدأ<br>من <em>هنا.</em></h1><p>اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><a class="btn" href="#games">استكشف الألعاب ←</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
+<div class="service-banner" role="note" aria-label="خدمات BALEGH"><strong>BALEGH</strong><span>لخدمات البلايستيشن</span><span class="service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</span></div><main><section class="hero" id="home"><div><div class="eyebrow">عالم البلايستيشن في مكان واحد</div><h1>اللعب يبدأ<br>من <em>هنا.</em></h1><p>اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><a class="btn" href="#games">استكشف الألعاب ←</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
 <div class="hero-slide active" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg')"><div class="hero-slide-caption">Grand Theft Auto V<small>عالم مفتوح ومغامرات بلا حدود</small></div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg')"><div class="hero-slide-caption">Red Dead Redemption 2<small>عش مغامرة الغرب الأمريكي</small></div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1593500/header.jpg')"><div class="hero-slide-caption">God of War<small>رحلة أسطورية مليئة بالتحديات</small></div></div>
