@@ -432,9 +432,49 @@
   .service-banner .service-list{font-size:12px}
 }
 
+
+/* Minimal hero copy: only the two requested text sections */
+.hero-copy{
+  direction:rtl;
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:16px;
+  position:relative;
+  z-index:2;
+}
+.hero-copy .hero-description{
+  max-width:620px;
+  margin:0;
+  color:#f1edf0;
+  font-size:clamp(19px,1.65vw,24px);
+  font-weight:650;
+  line-height:2;
+  text-shadow:0 2px 14px rgba(0,0,0,.9);
+}
+.hero-copy .hero-services{
+  margin:0;
+  color:#ff8298;
+  font-size:clamp(27px,2.6vw,38px);
+  font-weight:900;
+  line-height:1.45;
+  text-shadow:0 3px 16px rgba(0,0,0,.95);
+}
+@media(max-width:800px){
+  .hero-copy{align-items:center;text-align:center;gap:12px}
+  .hero-copy .hero-description{font-size:18px}
+  .hero-copy .hero-services{font-size:27px}
+}
+@media(max-width:520px){
+  .hero-copy .hero-description{font-size:15px;line-height:1.9}
+  .hero-copy .hero-services{font-size:23px}
+}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#"><b>B</b><span class="brand-meta"><span class="brand-name">BALEGH</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
-<main><section class="hero" id="home"><div><div class="service-banner" role="note" aria-label="خدمات BALEGH"><strong>BALEGH</strong><span class="service-title">خدمات البلايستيشن</span><a class="service-phone" href="tel:01064358202" aria-label="اتصل على 01064358202">01064358202</a><span class="service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</span></div><div class="eyebrow">عالم البلايستيشن في مكان واحد</div><h1>اللعب يبدأ<br>من <em>هنا.</em></h1><p>اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><a class="btn" href="#games">استكشف الألعاب ←</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
+<main><section class="hero" id="home"><div class="hero-copy"><p class="hero-description">اكتشف مكتبة ألعاب البلايستيشن، تصفح الإضافات الجديدة وشاهد فيديوهات الألعاب في مكان واحد.</p><h2 class="hero-services">لخدمات البلايستيشن</h2></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
 <div class="hero-slide active" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1196590/library_hero.jpg')"><div class="hero-slide-caption">Resident Evil Village</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/1332010/library_hero.jpg')"><div class="hero-slide-caption">Stray</div></div>
 <div class="hero-slide" style="background-image:url('https://cdn.akamai.steamstatic.com/steam/apps/2519060/library_hero.jpg')"><div class="hero-slide-caption">Call of Duty Modern Warfare 3</div></div>
