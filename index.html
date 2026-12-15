@@ -639,13 +639,13 @@
 
 
 
-/* Precise hero corrections: lower the right-side ad and make the artwork taller */
+/* Fine hero spacing: extend the artwork behind the games count and lower the ad slightly */
 .hero{
-  height:860px !important;
-  min-height:860px !important;
+  height:930px !important;
+  min-height:930px !important;
 }
 .hero-copy{
-  top:225px !important;
+  top:237px !important;
   right:7% !important;
   left:auto !important;
   width:min(48%,680px) !important;
@@ -658,27 +658,37 @@
 .hero-copy .hero-phone{
   text-align:center !important;
 }
+/* Keep the games heading and count at the same screen position while the image extends behind them */
+.content{
+  margin-top:-275px !important;
+}
 @media(max-width:900px){
   .hero{
-    height:790px !important;
-    min-height:790px !important;
+    height:850px !important;
+    min-height:850px !important;
   }
   .hero-copy{
-    top:190px !important;
+    top:202px !important;
     right:5% !important;
     width:54% !important;
+  }
+  .content{
+    margin-top:-245px !important;
   }
 }
 @media(max-width:650px){
   .hero{
-    height:710px !important;
-    min-height:710px !important;
+    height:770px !important;
+    min-height:770px !important;
   }
   .hero-copy{
-    top:135px !important;
+    top:147px !important;
     right:4% !important;
     left:auto !important;
     width:92% !important;
+  }
+  .content{
+    margin-top:-225px !important;
   }
 }
 
