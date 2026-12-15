@@ -889,13 +889,21 @@
     stop();
     if(document.visibilityState==='visible')timer=setInterval(()=>show(current+1),5000);
   }
+  // Verified publisher/developer trailers. Slides without a verified trailer keep their original artwork.
+  const verifiedTrailers={
+    "resident evil village":"QKocYiRHYlI",
+    "stray":"Rda52S3Jah8",
+    "call of duty modern warfare 3":"i3IsLrPeZG8",
+    "call of duty wwii":"D4Q_XYVescc",
+    "far cry 6":"AgO2WbvZm_4",
+    "it takes two":"ohClxMmNLQQ",
+    "hogwarts legacy":"1O6Qstncpnc"
+  };
   window.updateHeroVideos=function(){
-    const normalize=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-    const byName=new Map(games.map(game=>[normalize(game.name),game]));
     slides.forEach(slide=>{
       const title=slide.querySelector('.hero-slide-caption')?.textContent||'';
-      const game=byName.get(normalize(title));
-      const id=game?youtubeId(game.video_url||''):null;
+      const key=title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+      const id=verifiedTrailers[key];
       if(id)slide.dataset.trailerId=id;else delete slide.dataset.trailerId;
     });
     show(current);
