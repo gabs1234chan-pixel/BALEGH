@@ -786,20 +786,28 @@
 }
 
 
-/* Mirror only the artwork of A Way Out and Spider-Man; keep captions and controls readable. */
+/* Correctly mirror the two requested hero artworks without flipping their titles. */
+.hero-slide.mirror{
+  background-image:none !important;
+}
 .hero-slide.mirror:before{
   content:"";
   position:absolute;
   inset:0;
   z-index:0;
-  background-image:inherit;
-  background-size:inherit;
-  background-position:inherit;
-  background-repeat:inherit;
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
   transform:scaleX(-1);
 }
 .hero-slide.mirror:after{z-index:1}
 .hero-slide.mirror .hero-slide-caption{z-index:2}
+.hero-slide.mirror[style*="1222700"]:before{
+  background-image:url("https://cdn.akamai.steamstatic.com/steam/apps/1222700/library_hero.jpg");
+}
+.hero-slide.mirror[style*="1817190"]:before{
+  background-image:url("https://cdn.akamai.steamstatic.com/steam/apps/1817190/library_hero.jpg");
+}
 
 </style></head><body>
 <header class="top"><a class="brand" href="#" aria-label="BALEGH"><b>B</b><span class="brand-meta"><span class="brand-name">ALEGH</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" id="adminlink" href="#admin" style="margin-inline-start:10px">دخول الإدارة</a><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
