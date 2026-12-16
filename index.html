@@ -809,6 +809,94 @@
   background-image:url("https://cdn.akamai.steamstatic.com/steam/apps/1817190/library_hero.jpg");
 }
 
+
+/* Mobile-only layout repair: keep desktop styling and layout untouched. */
+@media (max-width:650px){
+  .hero-copy{
+    box-sizing:border-box !important;
+    left:50% !important;
+    right:auto !important;
+    bottom:96px !important;
+    width:calc(100% - 24px) !important;
+    max-width:440px !important;
+    padding:12px 10px !important;
+    gap:8px !important;
+  }
+  .hero-copy .hero-services{
+    width:100% !important;
+    font-size:clamp(20px,6vw,25px) !important;
+    line-height:1.4 !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+  }
+  .hero-copy .hero-service-list{
+    width:100% !important;
+    font-size:clamp(12px,3.7vw,15px) !important;
+    line-height:1.7 !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+  }
+  .hero-copy .hero-phone{
+    max-width:100% !important;
+    font-size:clamp(17px,4.8vw,20px) !important;
+    line-height:1.35 !important;
+    padding:6px 12px !important;
+    white-space:nowrap;
+  }
+  /* Keep the games section below the hero instead of overlapping the ad. */
+  section.content,
+  .content{
+    margin-top:0 !important;
+    padding:24px 4% 48px !important;
+  }
+  .content .head{
+    min-height:0 !important;
+    margin:0 0 16px !important;
+    padding:0 !important;
+    align-items:flex-start !important;
+  }
+  .content .head h2{
+    font-size:clamp(25px,7vw,30px) !important;
+    line-height:1.45 !important;
+    margin:5px 0 !important;
+  }
+  .content .head .muted{
+    margin:4px 0 0 !important;
+    line-height:1.6 !important;
+  }
+  .tools{
+    width:100% !important;
+    margin:0 0 18px !important;
+  }
+  #search{
+    display:block !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-height:52px;
+    font-size:16px !important;
+  }
+  #games #grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  #games #grid .card{min-width:0 !important}
+  #games #grid .cover{height:auto !important;aspect-ratio:3/4;padding:6px !important}
+  #games #grid .cover img{width:100%;height:100%;object-fit:contain}
+  #games #grid .info{min-height:56px;padding:8px 6px !important}
+  #games #grid .info h3{
+    font-size:clamp(11px,3.4vw,13px) !important;
+    line-height:1.5 !important;
+    overflow-wrap:anywhere;
+  }
+}
+@media (max-width:360px){
+  .hero-copy{bottom:90px !important;padding:10px 7px !important}
+  .hero-copy .hero-services{font-size:20px !important}
+  .hero-copy .hero-service-list{font-size:12px !important}
+  .hero-copy .hero-phone{font-size:16px !important}
+  #games #grid{gap:7px !important}
+}
+
 </style></head><body>
 <header class="top"><a class="brand" href="#" aria-label="BALEGH"><b>B</b><span class="brand-meta"><span class="brand-name">ALEGH</span></span></a><nav><a href="#home">الرئيسية</a><a href="#games">الألعاب</a></nav><a class="cta" href="https://wa.me/201064358202" target="_blank" rel="noopener">تواصل معنا ↗</a></header>
 <main><section class="hero" id="home"><div class="hero-copy"><h2 class="hero-services">لخدمات البلايستيشن</h2><p class="hero-service-list">صيانة + تهكير + تحميل العاب + بيع وشراء</p><a class="hero-phone" href="tel:01064358202" aria-label="اتصل على 01064358202">01064358202</a></div><div class="hero-slider" id="heroSlider" aria-label="أشهر ألعاب البلايستيشن" aria-roledescription="carousel">
